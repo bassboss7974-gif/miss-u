@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ตั้งใจทำมาให้คุณแฟนเลยน่ะ ถ้าไม่อ่านคงเสียใจแย่💝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#ffe3ee; --bg2:#ffc2d9; --bg3:#ffb0cf;
+    --main:#e0407f; --soft:#ff7fae; --pale:#fff0f6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg1:#3a1228; --bg2:#4d1636; --bg3:#5e1a42;
+      --main:#ff8fba; --soft:#ff6aa2; --pale:#ffd6e6;
+    }
+  }
+  html,body{height:100%;margin:0}
+  body{
+    background:radial-gradient(ellipse at 30% 20%,var(--bg1),var(--bg2) 55%,var(--bg3));
+    overflow:hidden;
+    font-family:'Mali',sans-serif;
+  }
+  #stage{position:fixed;inset:0;overflow:hidden}
+
+  .w{
+    position:absolute;white-space:nowrap;color:var(--soft);
+    font-family:'Mali',sans-serif;font-weight:600;
+    opacity:0;pointer-events:none;will-change:transform,opacity;
+    animation-fill-mode:forwards;animation-timing-function:ease-in-out;
+  }
+  @keyframes pop{0%{opacity:0;transform:scale(0) rotate(var(--r))}25%{opacity:var(--o);transform:scale(1.25) rotate(var(--r))}40%{transform:scale(1) rotate(var(--r))}80%{opacity:var(--o)}100%{opacity:0;transform:scale(.9) rotate(var(--r))}}
+  @keyframes float{0%{opacity:0;transform:translateY(30px) rotate(var(--r))}20%{opacity:var(--o)}80%{opacity:var(--o)}100%{opacity:0;transform:translateY(-90px) rotate(var(--r))}}
+  @keyframes fade{0%{opacity:0;transform:rotate(var(--r)) scale(.9);filter:blur(6px)}35%{opacity:var(--o);filter:blur(0)}70%{opacity:var(--o)}100%{opacity:0;transform:rotate(var(--r)) scale(1.1);filter:blur(4px)}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-60px) rotate(var(--r))}25%{opacity:var(--o)}55%{transform:translateY(0) rotate(var(--r))}65%{transform:translateY(-10px) rotate(var(--r))}75%{transform:translateY(0) rotate(var(--r))}90%{opacity:var(--o)}100%{opacity:0;transform:translateY(0) rotate(var(--r))}}
+  @keyframes spin{0%{opacity:0;transform:rotate(calc(var(--r) - 200deg)) scale(.2)}30%{opacity:var(--o);transform:rotate(var(--r)) scale(1)}80%{opacity:var(--o)}100%{opacity:0;transform:rotate(var(--r)) scale(.8)}}
+  @keyframes wiggle{0%{opacity:0;transform:rotate(var(--r)) scale(.7)}20%{opacity:var(--o);transform:rotate(calc(var(--r) + 8deg)) scale(1)}35%{transform:rotate(calc(var(--r) - 8deg))}50%{transform:rotate(calc(var(--r) + 6deg))}65%{transform:rotate(var(--r))}85%{opacity:var(--o)}100%{opacity:0;transform:rotate(var(--r)) scale(.8)}}
+
+  .heart{position:absolute;opacity:0;pointer-events:none;color:var(--soft);animation:float linear forwards}
+
+  @media (prefers-reduced-motion: reduce){
+    .w{animation-duration:6s !important}
+  }
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var anims=['pop','float','fade','drop','spin','wiggle'];
+  var hearts=['♥','♡','❤'];
+  var live=0, MAX=140;
+  var words=['คิดถึง','คิดถึง','คิดถึง','รักนะ คุณแฟน','สู้ๆ','คิดถึงกันมั้ย แต่พี่คิดถึงนะ','รักมากจริงๆนะ'];
+  function rnd(a,b){return a+Math.random()*(b-a)}
+
+  function spawn(){
+    if(live>=MAX) return;
+    var el=document.createElement('div');
+    var isHeart=Math.random()<.14;
+    var dur=rnd(3.4,6.5);
+    if(isHeart){
+      el.className='heart';
+      el.textContent=hearts[(Math.random()*hearts.length)|0];
+      el.style.fontSize=rnd(14,30)+'px';
+      el.style.setProperty('--r',rnd(-20,20)+'deg');
+      el.style.setProperty('--o',rnd(.35,.6));
+      el.style.animationDuration=dur+'s';
+    }else{
+      el.className='w';
+      el.textContent=words[(Math.random()*words.length)|0];
+      var size=rnd(10,19);
+      el.style.fontSize=size+'px';
+      el.style.setProperty('--r',rnd(-18,18)+'deg');
+      el.style.setProperty('--o',(size>15?rnd(.4,.6):rnd(.5,.8)).toFixed(2));
+      el.style.animationName=anims[(Math.random()*anims.length)|0];
+      el.style.animationDuration=dur+'s';
+      if(Math.random()<.3) el.style.color='var(--main)';
+    }
+    el.style.left=rnd(2,Math.max(4,90-el.textContent.length*2.4))+'vw';
+    el.style.top=rnd(4,90)+'vh';
+    live++;
+    stage.appendChild(el);
+    setTimeout(function(){el.remove();live--},dur*1000+100);
+  }
+
+  // กดแล้วมีข้อความพิเศษขึ้นมา
+  var msgs=['รักนะ คุณแฟน','สู้ๆ','คิดถึงกันมั้ย แต่พี่คิดถึงนะ','รักมากจริงๆนะ'];
+  document.addEventListener('pointerdown',function(e){
+    var el=document.createElement('div');
+    el.className='w';
+    el.textContent=msgs[(Math.random()*msgs.length)|0];
+    el.style.fontSize=rnd(24,32)+'px';
+    el.style.color='var(--main)';
+    el.style.textShadow='0 0 12px var(--pale),0 0 4px var(--pale)';
+    el.style.zIndex=5;
+    el.style.setProperty('--r',rnd(-8,8)+'deg');
+    el.style.setProperty('--o',1);
+    el.style.animationName='pop';
+    el.style.animationDuration='3.4s';
+    stage.appendChild(el);
+    var w=el.offsetWidth;
+    el.style.left=Math.min(Math.max(8,e.clientX-w/2),window.innerWidth-w-8)+'px';
+    el.style.top=Math.max(8,e.clientY-18)+'px';
+    setTimeout(function(){el.remove()},3600);
+    for(var k=0;k<6;k++){
+      var h=document.createElement('div');
+      h.className='heart';
+      h.textContent=hearts[(Math.random()*hearts.length)|0];
+      h.style.fontSize=rnd(14,26)+'px';
+      h.style.left=(e.clientX+rnd(-60,60))+'px';
+      h.style.top=(e.clientY+rnd(-30,30))+'px';
+      h.style.setProperty('--r',rnd(-25,25)+'deg');
+      h.style.setProperty('--o',.8);
+      h.style.animationDuration=rnd(1.6,2.8)+'s';
+      stage.appendChild(h);
+      (function(n){setTimeout(function(){n.remove()},3000)})(h);
+    }
+  });
+
+  for(var i=0;i<40;i++) setTimeout(spawn,i*80);
+  (function loop(){spawn();setTimeout(loop,rnd(45,110))})();
+})();
+</script>
+</body>
+</html>
